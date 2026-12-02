@@ -104,6 +104,77 @@ label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--mut
 input,textarea{padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit}
 textarea{min-height:120px;resize:vertical}
 footer{text-align:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom,0px));color:var(--muted);border-top:1px solid var(--border)}
+
+/* ===== Enhanced styling ===== */
+:root{--shadow:0 10px 28px rgba(0,0,0,.28);--glow:0 8px 22px color-mix(in srgb,var(--accent) 35%,transparent);--accent2:#7aa2ff}
+@media (prefers-color-scheme: light){:root{--shadow:0 10px 28px rgba(20,26,42,.10)}}
+section:nth-of-type(even){background:color-mix(in srgb,var(--surface) 40%,transparent)}
+h2{position:relative;font-size:2.2rem}
+h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:8px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+h3{display:flex;align-items:center;gap:10px}
+h3::before{content:"";width:6px;height:1.1em;border-radius:3px;background:var(--accent)}
+.cl h3::before,form h3::before{display:none}
+
+/* Buttons: same effects as the menu */
+.btn{transition:background .2s,color .2s,transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#06201d;transform:translateY(-3px);box-shadow:var(--glow)}
+.btn.primary:hover{background:transparent;color:var(--accent);border-color:var(--accent)}
+.btn:active{transform:translateY(0)}
+
+/* Home */
+#home{background:radial-gradient(55% 55% at 85% 25%,color-mix(in srgb,var(--accent) 16%,transparent),transparent),radial-gradient(40% 40% at 5% 90%,color-mix(in srgb,var(--accent2) 12%,transparent),transparent)}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.photo{box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 14%,transparent),var(--shadow);transition:transform .4s,box-shadow .4s}
+.photo:hover{transform:scale(1.04) rotate(-1.5deg);box-shadow:0 0 0 14px color-mix(in srgb,var(--accent) 22%,transparent),var(--glow)}
+
+.hello{display:inline-flex;align-items:center;gap:10px;padding:6px 16px;margin-bottom:14px;border-radius:999px;font-weight:600;font-size:.95rem;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);transition:transform .2s,box-shadow .2s}
+.hello:hover{transform:translateY(-2px);box-shadow:var(--glow)}
+.hello i{width:9px;height:9px;border-radius:50%;background:var(--accent);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--accent)}70%,100%{box-shadow:0 0 0 9px transparent}}
+
+/* About: stats */
+.stat{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.stat::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.stat b{font-size:2.4rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:var(--glow)}
+
+/* About: education and experience as cards */
+.timeline{border-left:0;margin-left:0;display:grid;gap:14px}
+.timeline li{padding:18px 22px;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.timeline li::before{display:none}
+.timeline li:hover{transform:translateX(8px);border-color:var(--accent);box-shadow:var(--glow)}
+.timeline small{display:inline-block;margin-bottom:6px;padding:2px 12px;border-radius:99px;background:color-mix(in srgb,var(--accent) 16%,transparent);font-size:.8rem}
+.timeline h4{margin-bottom:4px}
+h3 + .timeline + .btn,.timeline + .btn{margin-top:16px}
+
+/* Certifications, skills and repo cards */
+.grid li{position:relative;transition:transform .25s,box-shadow .25s,border-color .25s,background .25s}
+.grid li:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:var(--glow)}
+.grid .ico{transition:transform .25s,background .25s}
+.grid li:hover .ico{transform:scale(1.12) rotate(-4deg);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+.grid .ico{background:#fff;color:#0f8b80}
+.certs li{padding:20px 16px 20px 56px;text-align:left;font-weight:600;border-left:4px solid var(--accent)}
+.certs li::before{content:"\2605";position:absolute;left:16px;top:50%;transform:translateY(-50%);width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+.certs li:hover{background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+
+/* Projects */
+.card{transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:var(--shadow),var(--glow)}
+.card .cover img{transition:transform .5s}
+.card:hover .cover img{transform:scale(1.07)}
+.tags li{transition:background .2s,color .2s,transform .2s}
+.tags li:hover{background:var(--accent);color:#06201d;transform:translateY(-2px)}
+
+/* Contact */
+.cl a{transition:transform .2s,border-color .2s,box-shadow .2s}
+.cl a:hover{transform:translateX(8px);box-shadow:var(--glow)}
+input,textarea{transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+
+/* Scroll reveal (added by JS) */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -127,7 +198,7 @@ footer{text-align:center;padding:28px 20px calc(28px + env(safe-area-inset-botto
 <section id="home">
   <div class="wrap hero">
     <div>
-      <p>Hello, I am</p>
+      <span class="hello"><i></i>Hello, I am</span>
       <h1>Ponnana Narendra, <span>Python Full Stack Developer</span></h1>
       <p>Motivated and detail-oriented Python Full Stack Developer with strong knowledge of Python, Django, React.js, JavaScript, HTML, CSS, and SQL Skilled in developing responsive web applications, backend development, frontend-backend integration, and database management. Familiar with Git, GitHub, and Docker. Strong problem-solving and debugging skills with the ability to learn new technologies quickly. Passionate about building scalable, efficient, and user-friendly applications.</p>
       <div class="btns">
@@ -162,7 +233,7 @@ footer{text-align:center;padding:28px 20px calc(28px + env(safe-area-inset-botto
     </ol>
     <a class="btn" href="https://drive.google.com/file/d/1PR6FxqstFhjvJZ9pMt4GIJ32U3Q7rYUK/view?usp=sharing" target="_blank" rel="noopener">LIVE</a>
     <h3 style="margin-top:36px">Certifications</h3>
-    <ul class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+    <ul class="grid certs" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
       <li>AWS Cloud Certification<br><small style="color:var(--muted)">APSSDC</small></li>
       <li>Full Stack Certification<br><small style="color:var(--muted)">SmartBridge</small></li>
       <li>Django Certification<br><small style="color:var(--muted)">APSSDC</small></li>
@@ -245,6 +316,10 @@ const menuBtn=document.getElementById('menuBtn'),links=document.getElementById('
 menuBtn.addEventListener('click',()=>{const o=links.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
 links.addEventListener('click',e=>{if(e.target.tagName==='A')links.classList.remove('open')});
 
+// Fade sections in as you scroll
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('section .wrap').forEach(w=>{w.classList.add('reveal');rv.observe(w)});
+
 // Highlight the nav button of the section you are viewing
 const navLinks=[...document.querySelectorAll('.links a[href^="#"]')];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{
@@ -253,9 +328,10 @@ const spy=new IntersectionObserver(es=>es.forEach(e=>{
 document.querySelectorAll('section[id]').forEach(s=>spy.observe(s));
 
 // Skills: swap the 2-letter badge for real logos, e.g. <img src="https://cdn.simpleicons.org/react" width="28">
-const tech=[["py","Python","Python"],["js","JavaScript","JavaScript"],["html5","HTML","HTML5"],["css3","CSS","CSS3"],["react","React.js","React"],["django","Django","Django"],["mysql","MySQL","MySQL"],["sqlite","SQLite","SQLite"]];
-const tools=[["git","Git","Git"],["github","GitHub","GitHub"],["vscode","VS Code","Visual Studio Code"],["postman","Postman","Postman"],["jsonwebtokens","JWT","JWT"]];
-const fill=(id,arr)=>document.getElementById(id).innerHTML=arr.map(([s,n])=>`<li><div class="ico"><img src="https://cdn.simpleicons.org/${s}" alt="" width="28" height="28" onerror="this.replaceWith(document.createTextNode('${n.slice(0,2)}'))"></div>${n}</li>`).join('');
+// [icon folder name from devicon.dev, label shown, icon style]
+const tech=[["python","Python","original"],["javascript","JavaScript","original"],["html5","HTML","original"],["css3","CSS","original"],["react","React.js","original"],["django","Django","plain"],["mysql","MySQL","original"],["sqlite","SQLite","original"]];
+const tools=[["git","Git","original"],["github","GitHub","original"],["vscode","VS Code","original"],["postman","Postman","original"],["jwt","JWT","original"]];
+const fill=(id,arr)=>document.getElementById(id).innerHTML=arr.map(([s,n,v])=>`<li><div class="ico"><img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/${s}/${s}-${v}.svg" alt="${n} logo" width="30" height="30" onerror="this.replaceWith(document.createTextNode('${n.slice(0,2)}'))"></div>${n}</li>`).join('');
 fill('techGrid',tech);fill('toolGrid',tools);
 
 // Projects: first 3 visible, rest behind the button
