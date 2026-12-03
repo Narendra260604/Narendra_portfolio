@@ -329,7 +329,7 @@ document.querySelectorAll('section[id]').forEach(s=>spy.observe(s));
 // Skills: swap the 2-letter badge for real logos, e.g. <img src="https://cdn.simpleicons.org/react" width="28">
 // [icon folder name from devicon.dev, label shown, icon style]
 const tech=[["python","Python","original"],["javascript","JavaScript","original"],["html5","HTML","original"],["css3","CSS","original"],["react","React.js","original"],["django","Django","plain"],["mysql","MySQL","original"],["sqlite","SQLite","original"]];
-const tools=[["git","Git","original"],["github","GitHub","original"],["vscode","VS Code","original"],["postman","Postman","original"],["jwt","JWT","original"]];
+const tools=[["git","Git","original"],["github","GitHub","original"],["vscode","VS Code","original"],["postman","Postman","original"],["jwt","JWT","original"],["netlify", "Netlify", "original"]];
 const fill=(id,arr)=>document.getElementById(id).innerHTML=arr.map(([s,n,v])=>`<li><div class="ico"><img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/${s}/${s}-${v}.svg" alt="${n} logo" width="30" height="30" onerror="this.replaceWith(document.createTextNode('${n.slice(0,2)}'))"></div>${n}</li>`).join('');
 fill('techGrid',tech);fill('toolGrid',tools);
 
